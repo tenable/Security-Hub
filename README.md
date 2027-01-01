@@ -19,7 +19,7 @@ the config file to the container.
   will be sent to. Ideally the region should be configured as well.
 - A set of API Keys within TVM should be configured to allow exportation of
   assets and vulnerability findings from the platform. These keys should be
-  wither configured within the configuration file or as environment variables
+  either configured within the configuration file or as environment variables
 
 ## Installation
 
