@@ -78,12 +78,12 @@ class Processor:  # noqa PLR902
     severity: List[str] = ['high', 'critical']
 
     def __init__(self, config: Dict):
-        # We will be maintining caches and boto3 sessions for each profile described
+        # We will be maintaining caches and boto3 sessions for each profile described
         # within the configuration file.  As many accounts can also exist within a
         # singular profile, we will also have an independent dictionary to store the
         # mapping between account and profile.  This will mean that the "add" method
-        # will now automatically refuse any account_ids that arent in the mapping and
-        # instead throw a warning log message instead.
+        # will now automatically refuse any account_ids that aren't in the mapping and
+        # throw a warning log message instead.
         self.caches = {}
         self.accounts = {}
         for profile in config.get('aws_profile', []):
@@ -113,9 +113,9 @@ class Processor:  # noqa PLR902
 
     def get_trimmed_assets(self):
         """
-        Retreives the asset metadata and then trims out the fields that we will
+        Retrieves the asset metadata and then trims out the fields that we will
         not be needing to merge into the finding data.  We do this in order to
-        ensure that we dont eat up any more memory than we need to.
+        ensure that we don't eat up any more memory than we need to.
 
         Returns:
             dict:
@@ -149,7 +149,7 @@ class Processor:  # noqa PLR902
         """
         Perform the finding ingestion into AWS Security Hub.
         """
-        # Update the since parameter stored int he configuration to the current
+        # Update the since parameter stored in the configuration to the current
         # timestamp.
         self.config['since'] = int(arrow.now().timestamp())
 
